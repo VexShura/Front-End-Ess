@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opdracht 5 - Bubbles</title>
+
+  <!-- Bootstrap (net als in het starter-template) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Eigen stijlen -->
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!--
+    DE CONTAINER
+    Deze is "position: relative", zodat bubbel 3 zich hieronder kan positioneren.
+  -->
+  <main class="bubble-container">
+
+    <!--
+      BUBBEL 1
+      Geen speciale positionering: hij staat in de normale flow en
+      scrolt dus gewoon mee met de pagina.
+    -->
+    <div class="bubble bubble-scrolls">
+      I scroll with the page!
+    </div>
+
+    <!-- BUBBEL 2: de counter staat rechtsboven in de bubbel -->
+    <div class="bubble bubble-relative">
+      <span class="counter">2</span>
+      I scroll with the page when I reach the top.
+    </div>
+
+    <!-- BUBBEL 3: rechtsonder in de container -->
+    <div class="bubble bubble-bottom-right">
+      I am positioned bottom right of the container.
+    </div>
+
+    <!-- BUBBEL 4: blijft aan de bovenkant van het venster plakken -->
+    <div class="bubble bubble-sticky">
+      I stick to the top when you scroll.
+    </div>
+
+    <!-- BUBBEL 5: een klein beetje naar rechts verschoven -->
+    <div class="bubble bubble-shifted">
+      I am moved a little to the right.
+    </div>
+
+  </main>
+
+</body>
+</html>

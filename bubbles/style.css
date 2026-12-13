@@ -1,0 +1,137 @@
+/* ============================================================
+   Opdracht 5 - Bubbles
+   Elke bubbel laat een andere vorm van positioneren zien:
+   absolute, relative, absolute in een container, sticky en
+   relative met een offset.
+   ============================================================ */
+
+/* ---------- Basis ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 300vh; /* genoeg ruimte om te kunnen scrollen */
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #111;
+
+  /* Grote cirkels op de achtergrond (uit het starter-template) */
+  background:
+    radial-gradient(circle at center,
+      rgb(255 255 255 / 0.03) 0vw,
+      rgb(255 255 255 / 0.03) 25vw,
+      transparent 0%),
+    radial-gradient(circle at center,
+      rgb(255 255 255 / 0.06) 25vw,
+      rgb(255 255 255 / 0.063) 50vw,
+      transparent 0%),
+    radial-gradient(circle at center,
+      rgb(255 255 255 / 0.06) 50vw,
+      rgb(255 255 255 / 0.09) 75vw,
+      transparent 0%),
+    hsl(246, 96%, 10%);
+}
+
+/* ---------- De container ---------- */
+
+.bubble-container {
+  position: relative; /* ijkpunt voor bubbel 3 */
+  width: min(720px, 92%);
+  min-height: 220vh;
+  margin: 2rem auto;
+  padding: 2rem;
+  border: 1px solid #d63384; /* hulplijn: hier begint en eindigt de container */
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+/* ---------- De bubbel zelf ---------- */
+
+.bubble {
+  width: 16rem;
+  max-width: 100%;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  background-color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* ---------- 1. Scrollt mee met de pagina ---------- */
+
+/*
+   Relatief in de normale flow: de bubbel blijft op zijn gewone
+   plek in de pagina en beweegt daarom mee wanneer je scrolt.
+*/
+.bubble-scrolls {
+  position: relative;
+}
+
+/* ---------- 2. Counter rechtsboven ---------- */
+
+/* Relatief: de bubbel blijft in de normale flow staan,
+   maar wordt het ijkpunt voor de absolute counter. */
+.bubble-relative {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.counter {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+
+  border-radius: 50%;
+  background-color: #dc3545;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* ---------- 3. Rechtsonder in de container ---------- */
+
+/* Absoluut t.o.v. .bubble-container (die is position: relative). */
+.bubble-bottom-right {
+  position: absolute;
+  right: 2rem;
+  bottom: 2rem;
+  z-index: 1;
+}
+
+/* ---------- 4. Blijft bovenaan plakken ---------- */
+
+/*
+   Sticky: de bubbel scrolt mee tot hij de bovenkant van het
+   venster bereikt; daarna blijft hij daar "plakken".
+*/
+.bubble-sticky {
+  position: sticky;
+  top: 0;
+  margin-top: 40vh;
+  z-index: 2;
+}
+
+/* ---------- 5. Een beetje naar rechts ---------- */
+
+/*
+   Relatief met een offset: de bubbel wordt 2rem naar rechts
+   verschoven, maar zijn oude plek blijft gereserveerd.
+*/
+.bubble-shifted {
+  position: relative;
+  left: 2rem;
+}
+
+
